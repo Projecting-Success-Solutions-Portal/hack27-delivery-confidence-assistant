@@ -1,0 +1,17 @@
+entity_type,cluster,k,silhouette_score,count,description
+programme,model_selection,2.0,0.28307659198616225,60,KMeans candidate k=2
+programme,model_selection,3.0,0.2259857526574758,60,KMeans candidate k=3
+programme,model_selection,4.0,0.21851624871360353,60,KMeans candidate k=4
+programme,model_selection,5.0,0.2279355235689112,60,KMeans candidate k=5
+programme,0,2.0,0.28307659198616225,14,programme_volatility_score=36.27; avg_forecast_drift_days=34.46; open_task_count=25.00; forecast_movement_frequency=0.31
+programme,1,2.0,0.28307659198616225,46,programme_volatility_score=97.62; avg_forecast_drift_days=45.95; open_task_count=15.22; forecast_movement_frequency=0.96
+workcentre,model_selection,2.0,0.38988409146766007,240,KMeans candidate k=2
+workcentre,model_selection,3.0,0.30122721735736496,240,KMeans candidate k=3
+workcentre,model_selection,4.0,0.311636351787456,240,KMeans candidate k=4
+workcentre,model_selection,5.0,0.305929720163476,240,KMeans candidate k=5
+workcentre,0,2.0,0.38988409146766007,164,Capacity Variance Hrs=-163.92; actual_demand_capacity_gap_hrs=163.92; Actual Capacity Hrs=711.73; forecast_demand_capacity_gap_hrs=47.55
+workcentre,1,2.0,0.38988409146766007,76,Capacity Variance Hrs=20.62; actual_demand_capacity_gap_hrs=-20.62; Actual Capacity Hrs=814.43; forecast_demand_capacity_gap_hrs=-45.76
+programme,0,,,14,"Archetype mix: {""stable planning"": 5, ""volatile replanning"": 9}"
+programme,1,,,46,"Archetype mix: {""repeated slippage"": 2, ""volatile replanning"": 44}"
+workcentre,0,,,164,"Archetype mix: {""chronically constrained"": 123, ""inconsistent"": 2, ""overloaded"": 39}"
+workcentre,1,,,76,"Archetype mix: {""chronically constrained"": 6, ""improving"": 6, ""inconsistent"": 5, ""overloaded"": 15, ""reliable delivery"": 44}"

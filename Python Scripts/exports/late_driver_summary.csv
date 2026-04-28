@@ -1,0 +1,9 @@
+feature,importance_mean,importance_std,practical_message
+days_baseline_to_live_forecast,0.007575757575757569,0.0,Negative float is the strongest late warning signal.
+P6 Task Type,0.0,0.0,A slipping live forecast is a strong sign the activity is already drifting.
+Utilisation,0.0,0.0,Lower float worsens schedule resilience.
+negative_float_flag,0.0,0.0,Baseline-to-forecast slip captures emerging schedule drift.
+Forecast Capacity Hrs,0.0,0.0,Deleted or inactive records may reflect unstable planning states.
+Actual Capacity Hrs,0.0,0.0,Status class adds some signal but is weaker than schedule metrics.
+Forecast Demand Hrs,0.0,0.0,Scope category adds limited extra context.
+Actual Demand Hrs,0.0,0.0,"Remaining work matters, but much less than float and slip."

@@ -1,0 +1,128 @@
+{
+  "event": {
+    "name": "hack27",
+    "slug": "hack27",
+    "repo": "hack27",
+    "topics": [
+      "solution-centre",
+      "hack27",
+      "microsoft-teams",
+      "microsoft-forms",
+      "youtube",
+      "hackathon",
+      "innovation",
+      "solution-design",
+      "pitching",
+      "judging",
+      "challenge1",
+      "data-visualisation",
+      "dashboards",
+      "survey-data",
+      "ndas",
+      "workplace-harassment",
+      "policy-reform",
+      "data-evidence",
+      "advocacy",
+      "next-js"
+    ],
+    "technologies": [
+      "Microsoft Teams",
+      "Microsoft Forms",
+      "YouTube",
+      "data-visualisation",
+      "dashboards",
+      "survey-data",
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "LLM",
+      "Tailwind CSS",
+      "Power BI",
+      "Microsoft Excel",
+      "PowerPoint",
+      "Python",
+      "Jupyter",
+      "pandas",
+      "scikit-learn",
+      "XGBoost",
+      "SHAP",
+      "NumPy",
+      "SciPy",
+      "matplotlib",
+      "Streamlit",
+      "Plotly",
+      "Ollama",
+      "AI",
+      "large-language-models",
+      "Microsoft 365",
+      "local-ai-models"
+    ]
+  },
+  "visibility": {
+    "event_repo": "public",
+    "team_repos": "public"
+  },
+  "repos": [
+    {
+      "type": "team",
+      "challenge_name": "Rolls\u2011Royce \u2013 See It Early: Improving Delivery Confidence",
+      "challenge_description": "This challenge, presented by Rolls\u2011Royce, focuses on helping teams spot delivery problems earlier, before tasks begin to slip. Using synthetic delivery datasets, participants are asked to build simple, practical tools\u2014such as dashboards, rules or lightweight models\u2014that make it easier to see which tasks are at risk, how planning and delivery behaviours differ across programmes and work centres, and what actions could protect committed work and reduce pressure. The emphasis is on clarity, early warning and decision support rather than complex technical solutions.",
+      "challenge_slug": "challenge6",
+      "team_name": "Delivery Confidence Assistant",
+      "team_slug": "c",
+      "name": "hack27-delivery-confidence-assistant",
+      "child_repo_path": "submissions/hack27-challenge6-c",
+      "url": "https://github.com/Projecting-Success-Solutions-Portal/hack27-delivery-confidence-assistant.git",
+      "description": "Delivery Confidence Assistant built a data\u2011driven Delivery Confidence Assistant that scores forecast\u2011credibility risk and translates complex delivery signals into clear, actionable insights. The solution combines transparent rules, lightweight modelling and Power BI\u2011ready outputs to show which tasks are likely to slip, why programmes and work centres behave differently, and what actions should be taken to protect committed work.",
+      "key_outcomes": "Enables earlier, more confident intervention by converting delivery noise into prioritised risks and recommended actions, reducing late surprises and improving confidence in commitments.",
+      "important_files": [
+        {
+          "path": "Power Bi Dashboard/Data Sources/executive_summary_snapshot.csv",
+          "purpose": "Executive snapshot aggregating high\u2011risk tasks, committed exposure, hotspots and priority actions."
+        },
+        {
+          "path": "Power Bi Dashboard/Data Sources/task_snapshot_scored.csv",
+          "purpose": "Task\u2011level scored outputs including slip probability, slip size and rule\u2011based recommendations."
+        },
+        {
+          "path": "Power Bi Dashboard/Data Sources/programme_snapshot_features.csv",
+          "purpose": "Programme\u2011level features and archetypes explaining planning behaviour over time."
+        },
+        {
+          "path": "Python Scripts/create_powerbi_page_visuals.py",
+          "purpose": "Generates Power BI\u2011style page visuals from scored outputs for report design."
+        }
+      ],
+      "required_fields": {
+        "summary": "A forecast\u2011change decision support tool that flags delivery risk early and explains why it is emerging.",
+        "problem": "Teams often see slippage only after it happens and lack clear guidance on where to intervene.",
+        "approach": "Score forecast\u2011credibility risk using transparent rules and lightweight models, then surface insights via Power BI\u2011ready views.",
+        "deliverables": "Scored datasets, executive and task\u2011level summaries, Power BI report design visuals and supporting scripts."
+      },
+      "thumbnail_path": "Python Scripts/powerbi_outputs/page_visuals/01_executive_summary.png",
+      "topics": [
+        "solution-centre",
+        "hack27",
+        "challenge6",
+        "python",
+        "power-bi",
+        "data-analytics",
+        "rule-based-models",
+        "clustering",
+        "delivery-confidence",
+        "early-warning",
+        "dashboards",
+        "planning-behaviour",
+        "decision-support"
+      ],
+      "technologies": [
+        "Python",
+        "Power BI",
+        "data-analytics",
+        "rule-based-models",
+        "clustering"
+      ],
+      "members": []
+    }
+  ]
+}

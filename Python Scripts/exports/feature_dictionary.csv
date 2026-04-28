@@ -1,0 +1,89 @@
+Column,Area,Description
+snapshot_year,Activity / Capacity,Year extracted from Snapshot AP code.
+snapshot_period,Activity / Capacity,Accounting period number extracted from Snapshot AP.
+baseline_finish_year,Activity,Year extracted from Baseline Finish AP Code.
+baseline_finish_period,Activity,Accounting period extracted from Baseline Finish AP Code.
+forecast_finish_year,Activity,Year extracted from Forecast Finish AP Code.
+forecast_finish_period,Activity,Accounting period extracted from Forecast Finish AP Code.
+forecast_live_year,Activity,Year extracted from Forecast Finish Date Live AP Code.
+forecast_live_period,Activity,Accounting period extracted from Forecast Finish Date Live AP Code.
+days_baseline_to_forecast,Activity,Days between baseline finish date and forecast finish date.
+days_baseline_to_live_forecast,Activity,Days between baseline finish date and live forecast finish date.
+days_forecast_to_actual,Activity,Days between forecast finish date and actual finish date.
+days_live_forecast_to_actual,Activity,Days between live forecast finish date and actual finish date.
+forecast_to_live_delta_days,Prediction severity,"Additional forecast slip in days from the earlier forecast finish date to the live forecast finish date, clipped at zero."
+schedule_slip_periods,Activity,Forecast finish period minus baseline finish period.
+live_schedule_slip_periods,Activity,Live forecast finish period minus baseline finish period.
+remaining_hours_log,Activity,Log-transformed remaining hours using log1p.
+negative_float_flag,Activity,"1 if Total Float Live is below zero, else 0."
+zero_remaining_hours_flag,Activity,"1 if Remaining Hours equals zero, else 0."
+completion_flag,Activity,"1 if Actual Finish Date Live Date is populated, else 0."
+late_risk_signal,Activity,"Combined operational risk signal from At Risk, Miss - Outstanding, and negative float."
+delivery_problem_flag,Activity,"1 if At Risk, Miss - Delivered, or Miss - Outstanding indicates a problem."
+on_time_signal,Activity,Combined signal from Achieved On Time and Forecast On Time.
+capacity_buffer_ratio,Capacity,Capacity variance divided by forecast capacity hours.
+forecast_utilisation,Capacity,Forecast demand hours divided by forecast capacity hours.
+actual_utilisation,Capacity,Actual demand hours divided by actual capacity hours.
+demand_gap_hrs,Capacity,Actual demand hours minus forecast demand hours.
+capacity_gap_hrs,Capacity,Actual capacity hours minus forecast capacity hours.
+over_capacity_flag,Capacity,"1 if Capacity Variance Hrs is negative, else 0."
+utilisation_pressure_flag,Capacity,"1 if Utilisation is greater than 1, else 0."
+activity_count,Aggregated model_df,Number of distinct activities in the work centre and snapshot.
+avg_remaining_hours,Aggregated model_df,Average remaining hours across activities in the work centre and snapshot.
+total_remaining_hours,Aggregated model_df,Total remaining hours across activities in the work centre and snapshot.
+avg_total_float,Aggregated model_df,Average Total Float Live across activities in the work centre and snapshot.
+negative_float_share,Aggregated model_df,Share of activities with negative float in the work centre and snapshot.
+at_risk_share,Aggregated model_df,Share of activities marked At Risk in the work centre and snapshot.
+missed_outstanding_share,Aggregated model_df,Share of activities marked Miss - Outstanding in the work centre and snapshot.
+achieved_on_time_share,Aggregated model_df,Share of activities marked Achieved On Time in the work centre and snapshot.
+completed_share,Aggregated model_df,Share of activities with actual finish dates in the work centre and snapshot.
+avg_schedule_slip_days,Aggregated model_df,Average days_baseline_to_forecast in the work centre and snapshot.
+remaining_hours_per_capacity_hour,Aggregated model_df,Total remaining hours divided by forecast capacity hours.
+activities_per_capacity_hour,Aggregated model_df,Activity count divided by forecast capacity hours.
+risk_capacity_interaction,Aggregated model_df,Interaction between at-risk share and utilisation.
+float_capacity_interaction,Aggregated model_df,Interaction between average float and capacity buffer ratio.
+cluster,Clustering / prediction,Behavioural cluster assigned to each work-centre snapshot.
+late_target,Prediction,"Target label: 1 if actual finish is later than baseline, or live forecast is later than baseline when unfinished."
+currently_late_vs_baseline,Prediction,1 if current live forecast finish date is later than baseline finish date.
+predicted_late_flag,Prediction,1 if the model predicts the activity will run late using a 0.50 threshold.
+late_risk_probability,Prediction,Model probability that the activity will run late.
+late_confidence_level,Prediction,"Interpretation band for late_risk_probability: Low, Medium, or High."
+predicted_late_days,Prediction severity,"Risk-weighted estimate of total lateness versus baseline, calculated from baseline-to-live forecast slip and late_risk_probability."
+predicted_additional_late_days,Prediction severity,"Risk-weighted estimate of additional lateness beyond the earlier forecast finish date, calculated from forecast_to_live_delta_days and late_risk_probability."
+lateness_severity_band,Prediction severity,"Low, medium, or high severity band based on predicted_late_days."
+programme_churn_rate,Programme archetypes,Share of activity snapshots where the programme changed its live forecast period.
+programme_avg_date_shift_days,Programme archetypes,Average absolute day movement in live forecast dates across snapshots.
+programme_repeated_due_miss_rate,Programme archetypes,Share of activity snapshots that represent repeated missed due points.
+programme_missed_due_events,Programme archetypes,Count of due-period snapshots where the activity remained late.
+programme_sequence_change_rate,Programme archetypes,"Rate of sign changes in live slip movement, used as a proxy for unstable sequencing."
+programme_on_time_rate,Programme archetypes,Share of activity records classified as not late.
+programme_late_rate,Programme archetypes,Share of activity records classified as late.
+programme_prior_badness,Programme archetypes,Average earlier-period programme badness before the recent half of the series.
+programme_recent_badness,Programme archetypes,Average recent-period programme badness in the latest half of the series.
+programme_improvement_trend,Programme archetypes,Positive values indicate the programme is becoming less risky over time.
+programme_fragility_score,Programme archetypes,"Average fragility from negative float, delivery problems, and current lateness signals."
+programme_volatility_index,Programme archetypes,"Composite proxy for replanning volatility built from churn, sequence changes, and date movement."
+programme_archetype,Programme archetypes,Business-facing rule-based programme archetype label.
+programme_archetype_score,Programme archetypes,Best matching rule score for the assigned programme archetype.
+programme_archetype_second_score,Programme archetypes,Score of the second-best programme archetype.
+programme_archetype_score_gap,Programme archetypes,Gap between the best and second-best programme archetype scores.
+programme_archetype_confidence,Programme archetypes,Confidence band based on the score gap for the assigned programme archetype.
+programme_archetype_reason,Programme archetypes,Human-readable reasons from the rules that fired for the assigned programme archetype.
+workcentre_on_time_rate,Work centre archetypes,Share of activity records in the work centre classified as not late.
+workcentre_output_variability,Work centre archetypes,Relative variability in remaining workload across work-centre snapshots.
+workcentre_performance_volatility,Work centre archetypes,Volatility in achieved-on-time share across snapshots.
+workcentre_over_capacity_rate,Work centre archetypes,Share of snapshots where the work centre was over capacity.
+workcentre_chronic_overload_rate,Work centre archetypes,Share of snapshots where utilisation pressure exceeded capacity.
+workcentre_bottleneck_persistence,Work centre archetypes,Share of snapshots showing persistent bottleneck conditions.
+workcentre_prior_weakness_score,Work centre archetypes,Average earlier-period work-centre weakness before the recent half of the series.
+workcentre_current_risk_rate,Work centre archetypes,Average current-period work-centre weakness in the latest half of the series.
+workcentre_improvement_trend,Work centre archetypes,Positive values indicate the work centre is becoming less risky over time.
+workcentre_archetype,Work centre archetypes,Business-facing rule-based work centre archetype label.
+workcentre_archetype_score,Work centre archetypes,Best matching rule score for the assigned work centre archetype.
+workcentre_archetype_second_score,Work centre archetypes,Score of the second-best work centre archetype.
+workcentre_archetype_score_gap,Work centre archetypes,Gap between the best and second-best work centre archetype scores.
+workcentre_archetype_confidence,Work centre archetypes,Confidence band based on the score gap for the assigned work centre archetype.
+workcentre_archetype_reason,Work centre archetypes,Human-readable reasons from the rules that fired for the assigned work centre archetype.
+late_driver_primary,Prediction drivers,Primary rule-based reason why the activity is predicted to be late.
+late_driver_reasons,Prediction drivers,Concatenated rule-based reasons explaining the predicted late decision for the activity.
+late_driver_count,Prediction drivers,Number of lateness driver rules triggered for the activity.

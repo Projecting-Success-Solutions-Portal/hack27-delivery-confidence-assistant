@@ -1,0 +1,11 @@
+check_area,check,count,share_of_rows,interpretation
+activity_status_flags,Rows with no month-end status flag,0,0.0,Rows with no explicit status may need review before operational reporting.
+activity_status_flags,Rows with more than one month-end status flag,0,0.0,"Multiple status flags can be valid in synthetic data, but should be checked in real data."
+current_state_dates,Rows where live forecast finish is before baseline finish,331,0.2561919504643963,"Early finish can be legitimate recovery, but high counts may indicate date-field misuse."
+actual_finish_dates,Rows where actual finish is before baseline finish,68,0.05263157894736842,"Early finish can be legitimate recovery, but high counts may indicate date-field misuse."
+snapshot_forecast_dates,Rows where snapshot forecast finish is before baseline finish,360,0.2786377708978328,"Early finish can be legitimate recovery, but high counts may indicate date-field misuse."
+activity_workload,Rows with negative remaining hours,0,0.0,Negative remaining work is usually a data-quality issue.
+activity_schedule_health,Rows with negative total float,1155,0.8939628482972136,"Negative float is a genuine risk signal, not necessarily a data issue."
+capacity_pressure,Capacity rows with utilisation above 100%,190,0.7916666666666666,Utilisation above 100% indicates overload pressure.
+capacity_pressure,Capacity rows with negative capacity variance,190,0.7916666666666666,Negative variance means demand exceeded available capacity.
+snapshot_coverage,Minimum activity rows in a snapshot,37,,Low-volume snapshots may produce noisier training/evaluation metrics.

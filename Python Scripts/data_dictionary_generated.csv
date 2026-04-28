@@ -1,0 +1,72 @@
+source_table,output_column_name,definition
+task_snapshot_scored,Activity ID,"Task identifier retained for reporting, never used as a model feature."
+task_snapshot_scored,Snapshot AP,Accounting period of the rolling snapshot.
+task_snapshot_scored,predicted_future_slip_probability,Predicted probability that the snapshot forecast finish will move later in a future snapshot.
+task_snapshot_scored,predicted_future_slip_size_days,Predicted future forecast slip size in days.
+task_snapshot_scored,top_3_risk_drivers,Local model or business-rule explanation drivers.
+task_snapshot_scored,recommendation,Rule-based recommended action for planners or delivery leads.
+task_snapshot_scored,recommendation_type,Action category used for Power BI filtering and action queues.
+task_snapshot_scored,owner_role,Suggested role most likely to own the next action.
+task_snapshot_scored,action_priority,Plain-language triage priority for the recommended action.
+task_snapshot_scored,action_status,"Operational status bucket: open action, monitor, or no escalation."
+task_snapshot_scored,combined_behaviour_diagnosis,Human-readable diagnosis combining programme planning behaviour and work-centre delivery behaviour.
+task_snapshot_scored,risk_interpretation,Plain-language interpretation of the risk probability as forecast-credibility risk.
+task_snapshot_scored,model_output_note,"Governance note clarifying that the score predicts future forecast movement, not guaranteed lateness."
+task_snapshot_scored,ProgrammeSnapshotKey,Materialised relationship key for joining scored tasks to programme snapshot features in Power BI.
+task_snapshot_scored,WorkCentreSnapshotKey,Materialised relationship key for joining scored tasks to work-centre snapshot features in Power BI.
+programme_snapshot_features,ProgrammeSnapshotKey,Unique Power BI relationship key at snapshot and programme grain.
+programme_snapshot_features,programme_archetype,Transparent rule-based programme planning behaviour segment.
+programme_snapshot_features,programme_archetype_confidence,Confidence band from the points-based programme archetype rule engine.
+programme_snapshot_features,programme_archetype_reason,Human-readable reasons behind the assigned programme archetype.
+programme_snapshot_features,programme_cluster,Secondary KMeans cluster label for storytelling; not used by the supervised model.
+workcentre_snapshot_features,WorkCentreSnapshotKey,"Unique Power BI relationship key at snapshot, DBU, cost-centre, and work-centre grain."
+workcentre_snapshot_features,workcentre_archetype_rule,Transparent rule-based work-centre behaviour segment.
+workcentre_snapshot_features,workcentre_archetype_confidence,Confidence band from the points-based work-centre archetype rule engine.
+workcentre_snapshot_features,workcentre_archetype_reason,Human-readable reasons behind the assigned work-centre archetype.
+workcentre_snapshot_features,workcentre_pressure_score,"Composite score from utilisation, overload frequency, and demand/capacity gaps."
+executive_summary_snapshot,major_hotspots,Top programmes by high-risk task count in the snapshot.
+executive_summary_snapshot,executive_readout,Short human-readable summary of the snapshot risk and action picture.
+executive_summary_snapshot,priority_actions,"Top action queue items for the snapshot, including suggested owner role."
+powerbi_report_guide,primary_question,The business question each suggested Power BI page should answer.
+powerbi_relationships,purpose,Suggested relationship purpose for Power BI model building.
+model_metrics,metric_value,Evaluation metric value for selected supervised models.
+clustering_summary,description,Cluster selection or cluster theme summary.
+data_quality_checks,check,Data sense-check name used before modelling and reporting.
+data_quality_checks,count,Number of rows or records affected by the data sense check.
+data_quality_checks,interpretation,Business interpretation of the data sense-check result.
+data_dictionary_generated,definition,Definition of an output column or governance note.
+source_data_dictionary,Snapshot AP,Accounting period for the snapshot row. One activity can appear once per accounting period.
+source_data_dictionary,Activity ID,Unique activity identifier for the task within the synthetic P6-like schedule.
+source_data_dictionary,Baseline Finish AP Code,Accounting period code of the baseline finish date.
+source_data_dictionary,Baseline Finish Date,Baseline finish date used for baseline adherence analysis.
+source_data_dictionary,Forecast Finish AP Code,Accounting period code of the snapshot forecast finish date.
+source_data_dictionary,Forecast Finish Date,Forecast finish date captured at the time of the snapshot.
+source_data_dictionary,Forecast Finish Date Live AP Code,Accounting period code of the current live forecast finish date.
+source_data_dictionary,Forecast Finish Date Live Date,Current live forecast finish date from the latest view of the activity.
+source_data_dictionary,RR CAF Status,Commit status classification for the activity.
+source_data_dictionary,RR Scope On Contract,Scope classification for the activity.
+source_data_dictionary,Remaining Hours,Remaining effort in hours for the activity.
+source_data_dictionary,Total Float Live,Current live total float value for the activity.
+source_data_dictionary,At Risk,Exclusive flag for undelivered activities where live forecast finish is later than baseline.
+source_data_dictionary,Miss - Outstanding,Exclusive flag for undelivered activities already late or forecast late.
+source_data_dictionary,Deleted,Deletion flag reported separately from the core delivery outcome logic.
+source_data_dictionary,Forecast Capacity Hrs,Planned available capacity for the work centre in the period.
+source_data_dictionary,Actual Capacity Hrs,Actual available capacity delivered in the period.
+source_data_dictionary,Forecast Demand Hrs,Expected demand on the work centre in the period.
+source_data_dictionary,Actual Demand Hrs,Actual demand on the work centre in the period.
+source_data_dictionary,Utilisation,Actual demand divided by actual capacity.
+source_data_dictionary,Capacity Variance Hrs,Actual capacity minus actual demand in hours.
+leakage_audit,Activity ID,excluded from X - Identifier can let a model memorise activity-specific history across rolling snapshots.
+leakage_audit,Activity Description,excluded from X - Free text identifier-like content; not needed for decision-support MVP.
+leakage_audit,Forecast Finish Date Live Date,"excluded from X and primary target - Live/current forecast field, not the forecast held at the historical snapshot."
+leakage_audit,Forecast Finish Date Live AP Code,"excluded from X and primary target - Live/current forecast period field, not the forecast held at the historical snapshot."
+leakage_audit,Actual Finish Date Live Date,excluded from X - Actual/live outcome field can reveal future completion information.
+leakage_audit,Deleted,"model rows excluded where Deleted = 1 - Deleted rows are retained for descriptive volatility only, not supervised slip scoring."
+leakage_audit,Achieved On Time,excluded from X - Outcome-like field; not needed for forward-looking model.
+leakage_audit,Forecast On Time,excluded from X - Redundant with explicit forecast-vs-baseline engineered features; avoids opaque target-like flags.
+leakage_audit,Miss - Delivered,excluded from X - Delivered outcome flag; open-row filtering already handles model scope.
+leakage_audit,slips_further_than_snapshot_forecast,excluded from X - Primary target created using future snapshots.
+leakage_audit,future_slip_size_days,excluded from X - Secondary target created using future snapshots.
+leakage_audit,max_later_forecast_finish_date,excluded from X - Target construction helper using future snapshots.
+leakage_audit,programme_cluster / workcentre_cluster,excluded from supervised X - Unsupervised storytelling labels are created after feature aggregation and are not used for primary model training.
+leakage_audit,Temporal split,Snapshot AP split only - Train/validation/test are strict AP windows; no random split.
